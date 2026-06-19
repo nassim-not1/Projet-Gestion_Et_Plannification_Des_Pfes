@@ -36,9 +36,9 @@ class ImportExcelServiceTest extends TestCase
                 true
             );
 
-            $result = app(ImportExcelService::class)->analyserWorkbook($file);
+            $result = app(ImportExcelService::class)->importWorkbook($file);
 
-            $this->assertSame(0, $result['pfes_count']);
+            $this->assertSame(0, $result['pfes_imported']);
             $this->assertContains(
                 'Le fichier Excel doit contenir trois feuilles nommees : professeurs, etudiants, salles.',
                 $result['errors']

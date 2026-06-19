@@ -4,24 +4,24 @@ namespace App\Http\Controllers;
 
 use App\Models\Salle;
 use App\Services\PlanningService;
+use Inertia\Inertia;
 
 class PlanningController extends Controller
 {
     public function generate(PlanningService $planningService)
     {
         $dateDebut = session('date_soutenance');
-        $dateFin = session('date_fin_soutenance');
         $creneaux = session('creneaux');
         $salles = Salle::where('disponible', true)
             ->orderBy('nom')
             ->get();
 
-        if (!$dateDebut || !$dateFin || $salles->isEmpty() || empty($creneaux)) {
-            return view('planning.result', [
+        if (!$dateDebut || $salles->isEmpty() || empty($creneaux)) {
+            return Inertia::render('Planning/Result', [
                 'result' => [
                     'created' => 0,
                     'errors' => [
-                        "La periode de soutenance, les salles disponibles ou les creneaux ne sont pas disponibles. Veuillez refaire l'importation."
+                        "La date de debut, les salles disponibles ou les creneaux ne sont pas disponibles. Veuillez refaire l'importation."
                     ],
                     'warnings' => [],
                     'planning' => [],
@@ -33,7 +33,7 @@ class PlanningController extends Controller
 
         session()->forget('verification_completed');
 
-        $result = $planningService->generer($dateDebut, $salles, $creneaux, $dateFin);
+        $result = $planningService->generer($dateDebut, $salles, $creneaux);
 
         if (empty($result['errors']) && (($result['created'] ?? 0) > 0)) {
             session(['planning_generated' => true]);
@@ -41,7 +41,7 @@ class PlanningController extends Controller
             session()->forget('planning_generated');
         }
 
-        return view('planning.result', [
+        return Inertia::render('Planning/Result', [
             'result' => $result,
         ]);
     }

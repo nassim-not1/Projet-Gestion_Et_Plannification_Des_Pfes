@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ImportExcelRequest;
 use App\Services\ImportExcelService;
-use App\Services\PeriodeSoutenanceService;
+use Inertia\Inertia;
 
 class ImportController extends Controller
 {
@@ -17,54 +17,27 @@ class ImportController extends Controller
 
     public function index()
     {
-        return view('imports.index');
+        return Inertia::render('Imports/Index');
     }
 
-    public function importAll(ImportExcelRequest $request, PeriodeSoutenanceService $periodeService)
+    public function importAll(ImportExcelRequest $request)
     {
         $creneaux = $request->creneaux();
-        $analyse = $this->importService->analyserWorkbook($request->file('import_file'));
-
-        if (!empty($analyse['errors'])) {
-            return view('imports.result', [
-                'title' => 'Resultat Importation',
-                'result' => [
-                    'students_imported' => 0,
-                    'pfes_imported' => 0,
-                    'professeurs_imported' => 0,
-                    'salles_imported' => 0,
-                    'errors' => $analyse['errors'],
-                ],
-            ]);
-        }
-
-        $validationPeriode = $periodeService->valider(
-            $request->date_soutenance,
-            $request->date_fin_soutenance,
-            $analyse['salles_disponibles'],
-            $creneaux,
-            (int) $analyse['pfes_count']
-        );
-
-        if (!$validationPeriode['valid']) {
-            return back()
-                ->withErrors(['date_fin_soutenance' => $validationPeriode['message']])
-                ->withInput($request->except(['import_file']));
-        }
 
         session()->forget(['planning_generated', 'verification_completed']);
-
-        session([
-            'date_soutenance' => $request->date_soutenance,
-            'date_fin_soutenance' => $request->date_fin_soutenance,
-            'creneaux' => $creneaux,
-        ]);
 
         $result = $this->importService->importWorkbook(
             $request->file('import_file')
         );
 
-        return view('imports.result', [
+        if (empty($result['errors'])) {
+            session([
+                'date_soutenance' => $request->date_soutenance,
+                'creneaux' => $creneaux,
+            ]);
+        }
+
+        return Inertia::render('Imports/Result', [
             'title' => 'Resultat Importation',
             'result' => $result,
         ]);

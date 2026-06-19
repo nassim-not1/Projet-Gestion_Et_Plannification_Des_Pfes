@@ -30,12 +30,6 @@ class ImportExcelRequest extends FormRequest
                 'after:today',
             ],
 
-            'date_fin_soutenance' => [
-                'required',
-                'date',
-                'after_or_equal:date_soutenance',
-            ],
-
             'heure_debut_matin' => [
                 'required',
                 'date_format:H:i',
@@ -126,10 +120,6 @@ class ImportExcelRequest extends FormRequest
             'date_soutenance.required' => 'La date des soutenances est obligatoire.',
             'date_soutenance.date' => 'Veuillez choisir une date valide.',
             'date_soutenance.after' => 'La date de soutenance doit etre apres aujourd\'hui.',
-
-            'date_fin_soutenance.required' => 'La date de fin des soutenances est obligatoire.',
-            'date_fin_soutenance.date' => 'Veuillez choisir une date de fin valide.',
-            'date_fin_soutenance.after_or_equal' => 'La date de fin des soutenances doit etre apres ou egale a la date de debut.',
 
             'heure_debut_matin.required' => 'Veuillez saisir l\'heure de debut du matin.',
             'heure_debut_matin.date_format' => 'L\'heure de debut du matin est invalide.',

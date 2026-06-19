@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Soutenance;
+use Inertia\Inertia;
 
 class ExportController extends Controller
 {
@@ -12,7 +13,7 @@ class ExportController extends Controller
         $planningGenerated = $totalSoutenances > 0;
         $verificationCompleted = session('verification_completed', false);
 
-        return view('export.index', compact(
+        return Inertia::render('Export/Index', compact(
             'totalSoutenances',
             'planningGenerated',
             'verificationCompleted'

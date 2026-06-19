@@ -1,59 +1,193 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestion et planification des PFEs
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web Laravel/Inertia pour importer les donnees PFE, affecter les encadrants, generer un planning de soutenances, verifier les contraintes et exporter les documents finaux.
 
-## About Laravel
+## Fonctionnalites
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Import d'un fichier Excel unifie contenant les etudiants/PFEs, professeurs et salles.
+- Affectation automatique des encadrants avec prise en compte des PFEs en anglais.
+- Generation automatique du planning des soutenances.
+- Verification des contraintes: encadrants, jurys distincts, disponibilite des salles, conflits horaires, soutenances consecutives, specialites.
+- Dashboard de suivi des donnees importees et planifiees.
+- Export PDF du planning et des affectations.
+- Generation d'une archive ZIP des PVs de soutenance a partir d'un modele Word.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Stack technique
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Backend: Laravel 12, PHP 8.2+
+- Frontend: React 19, Inertia.js, Vite
+- UI: CSS custom, lucide-react
+- Import Excel: maatwebsite/excel, PhpSpreadsheet
+- Exports: DomPDF, PhpWord
+- Base de donnees: SQLite par defaut, compatible MySQL selon configuration Laravel
 
-## Learning Laravel
+## Prerequis
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Voir aussi [requirements.txt](requirements.txt).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.2 ou plus
+- Composer 2
+- Node.js et npm
+- SQLite ou MySQL
+- Extensions PHP usuelles Laravel: `pdo`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`, `zip`, `gd`
 
-## Laravel Sponsors
+## Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. Installer les dependances PHP:
 
-### Premium Partners
+```bash
+composer install
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2. Installer les dependances JavaScript:
 
-## Contributing
+```bash
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Creer le fichier d'environnement:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Sous Windows PowerShell:
 
-## Security Vulnerabilities
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. Configurer la base de donnees dans `.env`.
 
-## License
+Pour SQLite:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+DB_CONNECTION=sqlite
+```
+
+Puis creer le fichier de base si necessaire:
+
+```bash
+touch database/database.sqlite
+```
+
+Sous Windows PowerShell:
+
+```powershell
+New-Item -ItemType File database/database.sqlite -Force
+```
+
+5. Lancer les migrations:
+
+```bash
+php artisan migrate
+```
+
+## Lancement en local
+
+Demarrer Laravel:
+
+```bash
+php artisan serve
+```
+
+Demarrer Vite dans un autre terminal:
+
+```bash
+npm run dev
+```
+
+L'application sera disponible sur l'URL affichee par Laravel, generalement `http://127.0.0.1:8000`.
+
+## Build production
+
+```bash
+npm run build
+```
+
+## Tests
+
+```bash
+php artisan test
+```
+
+## Format du fichier Excel
+
+Le fichier importe doit contenir trois feuilles:
+
+- `professeurs`
+- `etudiants`
+- `salles`
+
+Colonnes attendues pour `professeurs`:
+
+- `nom`
+- `prenom`
+- `specialite`
+
+Colonnes attendues pour `etudiants`:
+
+- `cne`
+- `nom`
+- `prenom`
+- `email`
+- `filiere`
+- `langue`
+- `sujet` optionnel
+
+Colonnes attendues pour `salles`:
+
+- `nom`
+- `disponible`
+
+La valeur `disponible` peut etre vide ou positive pour une salle disponible. Les valeurs comme `non`, `no`, `false`, `faux`, `0` ou `indisponible` marquent une salle comme indisponible.
+
+## Flux d'utilisation
+
+1. Importer le fichier Excel, choisir la date de debut et les creneaux horaires.
+2. Lancer l'affectation automatique des encadrants.
+3. Generer le planning des soutenances.
+4. Lancer la verification.
+5. Exporter les documents.
+
+## Exports
+
+Les exports disponibles sont:
+
+- Planning des soutenances en PDF.
+- Affectation des encadrants en PDF.
+- PVs de soutenance en ZIP.
+
+Pour generer les PVs, le modele Word doit exister ici:
+
+```text
+storage/app/templates/fiche_evaluation_pfe.docx
+```
+
+## Configuration utile
+
+Le fichier [config/pfe.php](config/pfe.php) contient les parametres metier principaux:
+
+- `duree_soutenance_minutes`: duree d'une soutenance.
+- `annee_universitaire`: annee affichee dans les documents.
+- `max_extra_days`: nombre de jours utilises par la generation automatique du planning apres la date de debut.
+
+## Commandes utiles
+
+```bash
+php artisan route:list
+php artisan migrate:fresh
+php artisan test
+npm run build
+```
+
+## Structure principale
+
+- `app/Http/Controllers`: routes applicatives et exports.
+- `app/Services`: logique d'import, affectation, planning et verification.
+- `resources/js/Pages`: pages React/Inertia.
+- `resources/views/documents`: templates PDF.
+- `database/migrations`: structure de la base de donnees.
+- `tests`: tests automatises.

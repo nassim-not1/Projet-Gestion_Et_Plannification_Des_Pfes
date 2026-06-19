@@ -8,6 +8,7 @@ use App\Models\Professeur;
 use App\Models\Salle;
 use App\Models\Soutenance;
 use Carbon\Carbon;
+use Inertia\Inertia;
 
 class DashboardController extends Controller
 {
@@ -107,7 +108,7 @@ class DashboardController extends Controller
             ->sortBy('date')
             ->values();
 
-        return view('dashboard.index', compact(
+        return Inertia::render('Dashboard/Index', compact(
             'totalEtudiants',
             'totalProfesseurs',
             'totalSalles',

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\VerificationService;
+use Inertia\Inertia;
 
 class VerificationController extends Controller
 {
@@ -21,6 +22,6 @@ class VerificationController extends Controller
             session()->forget('verification_completed');
         }
 
-        return view('verification.result', compact('affectation', 'planning', 'isValid'));
+        return Inertia::render('Verification/Result', compact('affectation', 'planning', 'isValid'));
     }
 }

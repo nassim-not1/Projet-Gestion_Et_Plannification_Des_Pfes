@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Soutenance;
 use App\Services\AffectationService;
+use Inertia\Inertia;
 
 class AffectationController extends Controller
 {
@@ -15,7 +16,7 @@ class AffectationController extends Controller
 
         $result = $affectationService->affecterEncadrants();
 
-        return view('affectations.result', [
+        return Inertia::render('Affectations/Result', [
             'result' => $result,
         ]);
     }

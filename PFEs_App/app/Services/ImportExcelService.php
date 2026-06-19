@@ -16,23 +16,6 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class ImportExcelService
 {
-    public function analyserWorkbook(UploadedFile $file): array
-    {
-        $prepared = $this->prepareWorkbook($file);
-
-        return [
-            'pfes_count' => count($prepared['etudiants']['data']),
-            'professeurs_count' => count($prepared['professeurs']['data']),
-            'salles_count' => count($prepared['salles']['data']),
-            'salles_disponibles' => collect($prepared['salles']['data'])
-                ->filter(fn ($salle) => (bool) $salle['disponible'])
-                ->pluck('nom')
-                ->values()
-                ->all(),
-            'errors' => $prepared['errors'],
-        ];
-    }
-
     public function importWorkbook(UploadedFile $file): array
     {
         $prepared = $this->prepareWorkbook($file);
