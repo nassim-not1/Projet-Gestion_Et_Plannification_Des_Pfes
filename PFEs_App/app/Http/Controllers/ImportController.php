@@ -24,7 +24,12 @@ class ImportController extends Controller
     {
         $creneaux = $request->creneaux();
 
-        session()->forget(['planning_generated', 'verification_completed']);
+        session()->forget([
+            'import_completed',
+            'affectation_generated',
+            'planning_generated',
+            'verification_completed',
+        ]);
 
         $result = $this->importService->importWorkbook(
             $request->file('import_file')
@@ -34,11 +39,12 @@ class ImportController extends Controller
             session([
                 'date_soutenance' => $request->date_soutenance,
                 'creneaux' => $creneaux,
+                'import_completed' => true,
             ]);
         }
 
         return Inertia::render('Imports/Result', [
-            'title' => 'Resultat Importation',
+            'title' => 'Résultat importation',
             'result' => $result,
         ]);
     }

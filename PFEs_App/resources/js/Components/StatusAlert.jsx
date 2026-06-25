@@ -10,9 +10,14 @@ const icons = {
 export default function StatusAlert({ tone = 'info', title, children, items }) {
     const Icon = icons[tone] || Info;
     const safeItems = Array.isArray(items) ? items.filter(Boolean) : [];
+    const isUrgent = tone === 'danger' || tone === 'warning';
 
     return (
-        <div className={`status-alert status-${tone}`}>
+        <div
+            className={`status-alert status-${tone}`}
+            role={isUrgent ? 'alert' : 'status'}
+            aria-live={isUrgent ? 'assertive' : 'polite'}
+        >
             <Icon size={19} />
             <div>
                 {title && <strong>{title}</strong>}

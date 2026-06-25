@@ -40,16 +40,16 @@ export default function Result({ affectation = {}, planning = {}, isValid = fals
 
     return (
         <>
-            <Head title="Verification complete" />
+            <Head title="Vérification complète" />
 
-            <PageHeader eyebrow="Etape 4 terminee" title="Verification complete">
-                <p>Controle de coherence de l'affectation et du planning.</p>
+            <PageHeader eyebrow="Étape 4 terminée" title="Vérification complète">
+                <p>Contrôle de cohérence de l'affectation et du planning.</p>
             </PageHeader>
 
             {isValid ? (
-                <StatusAlert tone="success" title="Verification terminee avec succes. Les alertes ne bloquent pas l'exportation." />
+                <StatusAlert tone="success" title="Vérification terminée avec succès. Les alertes ne bloquent pas l'exportation." />
             ) : (
-                <StatusAlert tone="danger" title="Verification echouee. Corrigez les erreurs bloquantes avant l'exportation." />
+                <StatusAlert tone="danger" title="Vérification échouée. Corrigez les erreurs bloquantes avant l'exportation." />
             )}
 
             <SectionPanel title="Affectation">
@@ -69,9 +69,9 @@ export default function Result({ affectation = {}, planning = {}, isValid = fals
                             { key: 'id_pfe', label: 'ID PFE' },
                             { key: 'sujet', label: 'Sujet' },
                             { key: 'langue', label: 'Langue' },
-                            { key: 'filiere', label: 'Filiere' },
+                            { key: 'filiere', label: 'Filière' },
                             { key: 'encadrant', label: 'Encadrant' },
-                            { key: 'specialite_encadrant', label: 'Specialite encadrant' },
+                            { key: 'specialite_encadrant', label: 'Spécialité encadrant' },
                         ]}
                         rows={pfeRows}
                     />
@@ -93,7 +93,7 @@ export default function Result({ affectation = {}, planning = {}, isValid = fals
             <SectionPanel>
                 <div className="grid">
                     <div>
-                        <span className="eyebrow">Etape 5 / 5</span>
+                        <span className="eyebrow">Étape 5 / 5</span>
                         <h2>Exportation des documents</h2>
                     </div>
 
@@ -103,7 +103,7 @@ export default function Result({ affectation = {}, planning = {}, isValid = fals
                             <span>Continuer vers l'exportation</span>
                         </Link>
                     ) : (
-                        <StatusAlert tone="danger" title="L'exportation est bloquee jusqu'a correction des erreurs." />
+                        <StatusAlert tone="danger" title="L'exportation est bloquée jusqu'à correction des erreurs." />
                     )}
                 </div>
             </SectionPanel>

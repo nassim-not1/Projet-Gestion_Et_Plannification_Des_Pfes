@@ -35,7 +35,7 @@ export default function Index({
             <Head title="Exportation" />
 
             <PageHeader eyebrow="Exportation" title="Exportation des documents">
-                <p>Generation des fichiers finaux du planning, des affectations et des PVs.</p>
+                <p>Génération des fichiers finaux du planning, des affectations et des PVs.</p>
             </PageHeader>
 
             <SectionPanel>
@@ -43,18 +43,18 @@ export default function Index({
                     <>
                         <StatusAlert
                             tone="danger"
-                            title="Aucun planning n'a ete genere. Veuillez generer le planning avant d'exporter les documents."
+                            title="Aucun planning n'a été généré. Veuillez générer le planning avant d'exporter les documents."
                         />
                         <Link href={urls.imports} className="link-button link-button-secondary">
                             <ArrowLeft size={17} />
-                            <span>Retour a l'importation</span>
+                            <span>Retour à l'importation</span>
                         </Link>
                     </>
                 ) : !verificationCompleted ? (
                     <>
                         <StatusAlert
                             tone="warning"
-                            title={`Le planning existe avec ${totalSoutenances} soutenance(s), mais la verification complete n'a pas encore ete validee.`}
+                            title={`Le planning existe avec ${totalSoutenances} soutenance(s), mais la vérification complète n'a pas encore été validée.`}
                         />
                         <Link href={urls.verification} className="link-button link-button-primary">
                             <ShieldCheck size={17} />
@@ -65,7 +65,7 @@ export default function Index({
                     <>
                         <StatusAlert
                             tone="success"
-                            title="Planning genere et verifie. Les documents sont disponibles."
+                            title="Planning généré et vérifié. Les documents sont disponibles."
                         />
 
                         <div className="grid grid-3">

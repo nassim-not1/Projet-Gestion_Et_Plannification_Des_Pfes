@@ -5,13 +5,13 @@ import {
     FileArchive,
     FileSpreadsheet,
     Menu,
-    X,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import StatusAlert from '../Components/StatusAlert';
+import WorkflowStepper from '../Components/WorkflowStepper';
 
 export default function AppShell({ children }) {
-    const { currentRoute, flash, urls } = usePage().props;
+    const { currentRoute, flash, urls, workflow } = usePage().props;
     const [open, setOpen] = useState(false);
 
     const navItems = useMemo(() => [
@@ -46,13 +46,9 @@ export default function AppShell({ children }) {
                             <small>Planification</small>
                         </span>
                     </Link>
-
-                    <button className="icon-button sidebar-close" type="button" onClick={() => setOpen(false)} aria-label="Fermer">
-                        <X size={18} />
-                    </button>
                 </div>
 
-                <nav className="nav-list">
+                <nav className="nav-list" aria-label="Navigation principale">
                     {navItems.map((item) => {
                         const Icon = item.icon;
 
@@ -70,20 +66,20 @@ export default function AppShell({ children }) {
                     })}
                 </nav>
 
-                <div className="workflow-card">
+                <div className="workflow-card" aria-label="Flux PFE">
                     <div className="workflow-title">
                         <CheckCircle2 size={17} />
                         <span>Flux PFE</span>
                     </div>
-                    <ol className="workflow-steps">
-                        <li>Import</li>
-                        <li>Affectation</li>
-                        <li>Planning</li>
-                        <li>Verification</li>
-                        <li>Export</li>
-                    </ol>
+                    <WorkflowStepper currentRoute={currentRoute} workflow={workflow} urls={urls} />
                 </div>
             </aside>
+            <button
+                className={`sidebar-backdrop ${open ? 'is-visible' : ''}`}
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Fermer le menu"
+            />
 
             <div className="mobile-bar">
                 <button className="icon-button" type="button" onClick={() => setOpen(true)} aria-label="Menu">

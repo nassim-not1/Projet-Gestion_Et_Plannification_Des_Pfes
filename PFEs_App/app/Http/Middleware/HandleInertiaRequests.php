@@ -18,6 +18,12 @@ class HandleInertiaRequests extends Middleware
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
             ],
+            'workflow' => [
+                'importCompleted' => fn () => (bool) $request->session()->get('import_completed', false),
+                'affectationCompleted' => fn () => (bool) $request->session()->get('affectation_generated', false),
+                'planningGenerated' => fn () => (bool) $request->session()->get('planning_generated', false),
+                'verificationCompleted' => fn () => (bool) $request->session()->get('verification_completed', false),
+            ],
             'urls' => [
                 'imports' => route('imports.index'),
                 'importsAll' => route('imports.all'),

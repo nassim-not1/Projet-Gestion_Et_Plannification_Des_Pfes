@@ -17,6 +17,8 @@ class PlanningController extends Controller
             ->get();
 
         if (!$dateDebut || $salles->isEmpty() || empty($creneaux)) {
+            session()->forget(['planning_generated', 'verification_completed']);
+
             return Inertia::render('Planning/Result', [
                 'result' => [
                     'created' => 0,

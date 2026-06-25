@@ -14,21 +14,21 @@ export default function Result({ result = {} }) {
 
     return (
         <>
-            <Head title="Resultat planning" />
+            <Head title="Résultat planning" />
 
-            <PageHeader eyebrow="Etape 3 terminee" title="Resultat de generation du planning">
-                <p>Controle des soutenances planifiees.</p>
+            <PageHeader eyebrow="Étape 3 terminée" title="Résultat de génération du planning">
+                <p>Contrôle des soutenances planifiées.</p>
             </PageHeader>
 
             <div className="grid grid-4">
-                <StatCard label="Soutenances creees" value={created} icon={CalendarCheck} />
+                <StatCard label="Soutenances créées" value={created} icon={CalendarCheck} />
             </div>
 
             <SectionPanel>
                 {errors.length > 0 ? (
                     <StatusAlert tone="danger" title="Erreurs" items={errors} />
                 ) : (
-                    <StatusAlert tone="success" title="Le planning a ete genere et enregistre avec succes." />
+                    <StatusAlert tone="success" title="Le planning a été généré et enregistré avec succès." />
                 )}
 
                 {warnings.length > 0 && (
@@ -37,19 +37,19 @@ export default function Result({ result = {} }) {
 
                 <div className="grid">
                     <div>
-                        <span className="eyebrow">Etape 4 / 5</span>
-                        <h2>Verification complete</h2>
+                        <span className="eyebrow">Étape 4 / 5</span>
+                        <h2>Vérification complète</h2>
                     </div>
 
                     {canVerify ? (
                         <Link href={urls.verification} className="link-button link-button-primary">
                             <ShieldCheck size={17} />
-                            <span>Verifier l'affectation et le planning</span>
+                            <span>Vérifier l'affectation et le planning</span>
                         </Link>
                     ) : (
                         <StatusAlert
                             tone="danger"
-                            title="La verification est bloquee parce que le planning n'a pas ete genere correctement."
+                            title="La vérification est bloquée parce que le planning n'a pas été généré correctement."
                         />
                     )}
                 </div>

@@ -6,18 +6,20 @@ import '../css/app.css';
 createInertiaApp({
     title: (title) => title ? `${title} - Gestion PFEs` : 'Gestion PFEs',
     resolve: (name) => {
-        const pages = import.meta.glob('./Pages/**/*.jsx', { eager: true });
-        const page = pages[`./Pages/${name}.jsx`];
+        const pages = import.meta.glob('./Pages/**/*.jsx');
+        const importPage = pages[`./Pages/${name}.jsx`];
 
-        if (!page) {
+        if (!importPage) {
             throw new Error(`Page not found: ${name}`);
         }
 
-        page.default.layout = page.default.layout || ((pageContent) => (
-            <AppShell>{pageContent}</AppShell>
-        ));
+        return importPage().then((page) => {
+            page.default.layout = page.default.layout || ((pageContent) => (
+                <AppShell>{pageContent}</AppShell>
+            ));
 
-        return page;
+            return page;
+        });
     },
     setup({ el, App, props }) {
         createRoot(el).render(<App {...props} />);

@@ -1,8 +1,10 @@
 import { Head, useForm, usePage } from '@inertiajs/react';
-import { Upload } from 'lucide-react';
+import { FileSpreadsheet, Upload } from 'lucide-react';
 import ActionButton from '../../Components/ActionButton';
+import FileUpload from '../../Components/FileUpload';
 import FormField from '../../Components/FormField';
 import PageHeader from '../../Components/PageHeader';
+import ProgressBar from '../../Components/ProgressBar';
 import SectionPanel from '../../Components/SectionPanel';
 import StatusAlert from '../../Components/StatusAlert';
 
@@ -19,6 +21,7 @@ export default function Index() {
     });
 
     const errorItems = Object.values(errors || {}).filter(Boolean);
+    const canSubmit = Boolean(data.import_file && data.date_soutenance && !processing);
 
     const submit = (event) => {
         event.preventDefault();
@@ -32,8 +35,8 @@ export default function Index() {
         <>
             <Head title="Importation" />
 
-            <PageHeader eyebrow="Etape 1 / 5" title="Importation des donnees PFE">
-                <p>Chargez le fichier Excel, la date de debut et les horaires de soutenance.</p>
+            <PageHeader eyebrow="Étape 1 / 5" title="Importation des données PFE">
+                <p>Chargez le fichier Excel, la date de début et les horaires de soutenance.</p>
             </PageHeader>
 
             {errorItems.length > 0 && (
@@ -44,18 +47,17 @@ export default function Index() {
                 />
             )}
 
-            <SectionPanel title="Parametres d'importation">
+            <SectionPanel title="Paramètres d'importation">
                 <form className="grid" onSubmit={submit}>
                     <div className="form-grid">
-                        <FormField label="Fichier Excel unifie" error={errors.import_file}>
-                            <input
-                                type="file"
-                                accept=".xlsx,.xls"
-                                onChange={(event) => setData('import_file', event.target.files?.[0] || null)}
-                            />
-                        </FormField>
+                        <FileUpload
+                            label="Fichier Excel unifié"
+                            file={data.import_file}
+                            error={errors.import_file}
+                            onChange={(file) => setData('import_file', file)}
+                        />
 
-                        <FormField label="Date de debut" error={errors.date_soutenance}>
+                        <FormField label="Date de début" error={errors.date_soutenance} hint="Le planning démarrera à partir de cette date.">
                             <input
                                 type="date"
                                 value={data.date_soutenance}
@@ -68,7 +70,7 @@ export default function Index() {
                         <div className="time-band">
                             <div className="time-band-title">Matin</div>
                             <div className="form-grid">
-                                <FormField label="Debut" error={errors.heure_debut_matin}>
+                                <FormField label="Début" error={errors.heure_debut_matin}>
                                     <input
                                         type="time"
                                         value={data.heure_debut_matin}
@@ -87,9 +89,9 @@ export default function Index() {
                         </div>
 
                         <div className="time-band">
-                            <div className="time-band-title">Apres-midi</div>
+                            <div className="time-band-title">Après-midi</div>
                             <div className="form-grid">
-                                <FormField label="Debut" error={errors.heure_debut_apres_midi}>
+                                <FormField label="Début" error={errors.heure_debut_apres_midi}>
                                     <input
                                         type="time"
                                         value={data.heure_debut_apres_midi}
@@ -108,12 +110,22 @@ export default function Index() {
                         </div>
                     </div>
 
+                    <div className="import-guide">
+                        <div className="import-guide-icon">
+                            <FileSpreadsheet size={20} />
+                        </div>
+                        <div>
+                            <strong>Structure attendue du fichier</strong>
+                            <p>Le classeur doit contenir les feuilles <b>professeurs</b>, <b>etudiants</b> et <b>salles</b>.</p>
+                        </div>
+                    </div>
+
                     <div className="action-row">
-                        <ActionButton type="submit" icon={Upload} disabled={processing}>
-                            {processing ? 'Import en cours' : 'Importer les donnees'}
+                        <ActionButton type="submit" icon={Upload} disabled={!canSubmit}>
+                            {processing ? 'Import en cours' : 'Importer les données'}
                         </ActionButton>
                         {progress && (
-                            <span className="progress-text">{progress.percentage}%</span>
+                            <ProgressBar value={progress.percentage} label="Import du fichier" />
                         )}
                     </div>
                 </form>

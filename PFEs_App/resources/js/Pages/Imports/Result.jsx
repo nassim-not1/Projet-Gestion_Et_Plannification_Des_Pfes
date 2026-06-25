@@ -7,7 +7,7 @@ import SectionPanel from '../../Components/SectionPanel';
 import StatCard from '../../Components/StatCard';
 import StatusAlert from '../../Components/StatusAlert';
 
-export default function Result({ result = {}, title = 'Resultat importation' }) {
+export default function Result({ result = {}, title = 'Résultat importation' }) {
     const { csrfToken, urls } = usePage().props;
     const [processing, setProcessing] = useState(false);
     const errors = result.errors || [];
@@ -25,12 +25,12 @@ export default function Result({ result = {}, title = 'Resultat importation' }) 
         <>
             <Head title={title} />
 
-            <PageHeader eyebrow="Etape 1 terminee" title={title}>
-                <p>Controle des donnees importees.</p>
+            <PageHeader eyebrow="Étape 1 terminée" title={title}>
+                <p>Contrôle des données importées.</p>
             </PageHeader>
 
             <div className="grid grid-4">
-                <StatCard label="Etudiants" value={result.students_imported || 0} icon={UsersRound} />
+                <StatCard label="Étudiants" value={result.students_imported || 0} icon={UsersRound} />
                 <StatCard label="PFEs" value={result.pfes_imported || 0} icon={School} tone="blue" />
                 <StatCard label="Professeurs" value={result.professeurs_imported || 0} icon={UserRoundCheck} tone="amber" />
                 <StatCard label="Salles" value={result.salles_imported || 0} icon={Warehouse} tone="rose" />
@@ -39,18 +39,18 @@ export default function Result({ result = {}, title = 'Resultat importation' }) 
             <SectionPanel>
                 {hasErrors ? (
                     <>
-                        <StatusAlert tone="danger" title="Erreurs detectees" items={errors} />
+                        <StatusAlert tone="danger" title="Erreurs détectées" items={errors} />
                         <Link href={urls.imports} className="link-button link-button-secondary">
                             <ArrowLeft size={17} />
-                            <span>Retour a l'importation</span>
+                            <span>Retour à l'importation</span>
                         </Link>
                     </>
                 ) : (
                     <>
-                        <StatusAlert tone="success" title="Importation terminee sans erreurs." />
+                        <StatusAlert tone="success" title="Importation terminée sans erreurs." />
                         <div className="section-heading">
                             <div>
-                                <span className="eyebrow">Etape 2 / 5</span>
+                                <span className="eyebrow">Étape 2 / 5</span>
                                 <h2>Affectation des encadrants</h2>
                             </div>
                         </div>

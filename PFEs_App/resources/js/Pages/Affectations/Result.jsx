@@ -24,14 +24,14 @@ export default function Result({ result = {} }) {
 
     return (
         <>
-            <Head title="Resultat affectation" />
+            <Head title="Résultat affectation" />
 
-            <PageHeader eyebrow="Etape 2 terminee" title="Resultat de l'affectation">
-                <p>Controle des encadrants attribues aux PFEs.</p>
+            <PageHeader eyebrow="Étape 2 terminée" title="Résultat de l'affectation">
+                <p>Contrôle des encadrants attribués aux PFEs.</p>
             </PageHeader>
 
             <div className="grid grid-4">
-                <StatCard label="PFEs affectes" value={result.affected || 0} icon={UserRoundCheck} />
+                <StatCard label="PFEs affectés" value={result.affected || 0} icon={UserRoundCheck} />
             </div>
 
             <SectionPanel>
@@ -40,11 +40,11 @@ export default function Result({ result = {} }) {
                         <StatusAlert tone="danger" title="Erreurs" items={errors} />
                         <Link href={urls.imports} className="link-button link-button-secondary">
                             <ArrowLeft size={17} />
-                            <span>Retour a l'importation</span>
+                            <span>Retour à l'importation</span>
                         </Link>
                     </>
                 ) : (
-                    <StatusAlert tone="success" title="Affectation terminee avec succes." />
+                    <StatusAlert tone="success" title="Affectation terminée avec succès." />
                 )}
 
                 {warnings.length > 0 && (
@@ -54,12 +54,12 @@ export default function Result({ result = {} }) {
                 {!hasErrors && (
                     <div className="grid">
                         <div>
-                            <span className="eyebrow">Etape 3 / 5</span>
-                            <h2>Generation du planning</h2>
+                            <span className="eyebrow">Étape 3 / 5</span>
+                            <h2>Génération du planning</h2>
                         </div>
 
                         <ActionButton icon={CalendarCog} onClick={generatePlanning} disabled={processing}>
-                            {processing ? 'Traitement en cours' : 'Generer le planning'}
+                            {processing ? 'Traitement en cours' : 'Générer le planning'}
                         </ActionButton>
                     </div>
                 )}
